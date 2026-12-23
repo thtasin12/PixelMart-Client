@@ -108,7 +108,7 @@ export function SiteFooter() {
       <div className="border-t border-[#e0e6dc]">
         <div className="pm-shell flex flex-col justify-between gap-2 py-5 text-xs text-[#8a948b] sm:flex-row">
           <span>
-            © {new Date().getFullYear()} PixelMart. All rights reserved.
+            © 2026 PixelMart. All rights reserved.
           </span>
 
           <span>Made for people who make things.</span>

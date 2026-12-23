@@ -185,7 +185,7 @@ export default async function ProductPage({
             </div>
 
             <p className="text-xs leading-5 text-[#879187]">
-              Secure payment via SSLCommerz. Downloads unlock after
+              Secure payment via Stripe. Downloads unlock after
               server-side payment validation.
             </p>
           </CardContent>

@@ -61,9 +61,15 @@ export function PaymentResult({ orderId, requested }: Props) {
       }
 
       try {
-        const result = await apiFetch<StatusResponse>(
-          `/payments/orders/${encodeURIComponent(orderId)}/status`
-        )
+        const result =
+          requested === "cancelled"
+            ? await apiFetch<StatusResponse>(
+                `/payments/orders/${encodeURIComponent(orderId)}/cancel`,
+                { method: "POST" }
+              )
+            : await apiFetch<StatusResponse>(
+                `/payments/orders/${encodeURIComponent(orderId)}/status`
+              )
 
         if (!active) return
 
@@ -76,7 +82,12 @@ export function PaymentResult({ orderId, requested }: Props) {
 
         setManualReview(needsManualReview)
 
-        if (current === "pending" && !needsManualReview && attempts < 5) {
+        if (
+          current === "pending" &&
+          !needsManualReview &&
+          requested !== "cancelled" &&
+          attempts < 5
+        ) {
           attempts += 1
           timer = setTimeout(verify, 2000)
           return
@@ -84,23 +95,23 @@ export function PaymentResult({ orderId, requested }: Props) {
 
         if (current === "paid") {
           setMessage(
-            "SSLCommerz payment was verified by the PixelMart server. Your download access is now available."
+            "Stripe payment was verified by the PixelMart server. Your download access is now available."
           )
         } else if (current === "pending" && needsManualReview) {
           setMessage(
-            "SSLCommerz flagged this transaction for additional verification. PixelMart has kept it pending; no downloads are unlocked until the payment is cleared through the gateway."
+            "Stripe payment details require additional verification. PixelMart has kept it pending; no downloads are unlocked until the payment is verified by our server."
           )
         } else if (current === "pending") {
           setMessage(
-            "The gateway has returned, but the payment confirmation is still pending. Refresh this page in a moment or check Purchases."
+            "Checkout has returned, but payment confirmation is still pending. Refresh this page in a moment or check Purchases."
           )
         } else if (current === "failed") {
           setMessage(
-            "The payment was not verified. No download access has been granted."
+            "The payment was not completed or could not be verified. No download access has been granted."
           )
         } else if (current === "cancelled") {
           setMessage(
-            "The payment was cancelled. No download access has been granted."
+            "The payment was cancelled or the checkout session expired. No download access has been granted."
           )
         }
 
@@ -127,7 +138,7 @@ export function PaymentResult({ orderId, requested }: Props) {
 
       if (timer) clearTimeout(timer)
     }
-  }, [orderId])
+  }, [orderId, requested])
 
   const verifiedPaid = status === "paid"
 

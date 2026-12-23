@@ -65,13 +65,18 @@ export function CheckoutForm({ initialProductIds }: { initialProductIds: string 
       const result = await apiFetch<{
         data: {
           orderId: string
-          gatewayUrl: string
+          checkoutUrl: string
+          paymentProvider: "stripe"
         }
       }>("/payments/checkout", {
         method: "POST",
         body: JSON.stringify({ productIds: ids, customerPhone: phone, address, city, postCode, country: "Bangladesh" }),
       })
-      window.location.assign(result.data.gatewayUrl)
+      const targetUrl = new URL(result.data.checkoutUrl)
+      if (targetUrl.protocol !== "https:" || targetUrl.hostname !== "checkout.stripe.com") {
+        throw new Error("Received an invalid checkout URL from the server.")
+      }
+      window.location.assign(targetUrl.toString())
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not start checkout."); setBusy(false)
     }
@@ -104,7 +109,7 @@ export function CheckoutForm({ initialProductIds }: { initialProductIds: string 
           <p
             className="text-sm text-[#788278]"
           >
-            You will continue to SSLCommerz to complete payment in BDT. The server calculates and validates the final amount.
+            You will continue to Stripe Checkout to complete payment securely. The server calculates and validates the final amount.
           </p>
         </CardHeader>
         <CardContent>
@@ -304,7 +309,7 @@ export function CheckoutForm({ initialProductIds }: { initialProductIds: string 
               disabled={busy || !products.length}
             >
               {
-                busy ? "Connecting to SSLCommerz…" : "Continue to SSLCommerz"
+                busy ? "Redirecting to Stripe…" : "Continue to Stripe Checkout"
               }
             </Button>
             <Button

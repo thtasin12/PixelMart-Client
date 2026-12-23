@@ -9,7 +9,7 @@ const sections = [
   },
   {
     title: "Payments",
-    body: "Payments are initiated by PixelMart's server and processed by SSLCommerz. PixelMart stores transaction references and validation status needed for order accounting. Do not send or store card numbers, PINs or CVVs in PixelMart forms or support messages."
+    body: "Payments are initiated by PixelMart's server and processed by Stripe. PixelMart stores transaction references and validation status needed for order accounting. Do not send or store card numbers, PINs or CVVs in PixelMart forms or support messages."
   },
   {
     title: "AI product discovery",

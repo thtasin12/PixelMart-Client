@@ -53,7 +53,7 @@ const config: Record<
   payments: {
     title: "Payment management",
     description:
-      "Review SSLCommerz transaction references and server validation status.",
+      "Review Stripe transaction references and server validation status.",
     endpoint: "/admin/payments",
   },
   reviews: {
@@ -323,7 +323,8 @@ export function AdminManagement({
 
     if (view === "payments") {
       return [
-        "sslTranId",
+        "stripeSessionId",
+        "stripePaymentIntentId",
         "orderId",
         "buyer.email",
         "paymentProvider",

@@ -17,7 +17,7 @@ const sections = [
   },
   {
     title: "Payments, refunds and disputes",
-    body: "Checkout amounts are calculated by the server from the current approved product records. SSLCommerz processes payment and the server verifies the transaction before marking an order paid. This assignment build does not yet provide a complete refund, chargeback or statutory consumer-rights workflow; a real marketplace launch must publish a legally reviewed refund and dispute policy."
+    body: "Checkout amounts are calculated by the server from the current approved product records. Stripe processes payment and the server verifies the transaction before marking an order paid. This assignment build does not yet provide a complete refund, chargeback or statutory consumer-rights workflow; a real marketplace launch must publish a legally reviewed refund and dispute policy."
   },
   {
     title: "Reviews, moderation and account restrictions",
