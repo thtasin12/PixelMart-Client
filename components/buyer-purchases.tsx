@@ -136,7 +136,7 @@ export function BuyerPurchases() {
           Buyer workspace
         </p>
 
-        <h1 className="mt-2 text-3xl font-semibold tracking-[-.05em] text-foreground">
+        <h1 className="mt-2 text-3xl font-semibold tracking-tighter text-foreground">
           My purchases
         </h1>
 

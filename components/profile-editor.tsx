@@ -150,7 +150,7 @@ export function ProfileEditor() {
           Account settings
         </p>
 
-        <h1 className="mt-2 text-3xl font-semibold tracking-[-.05em] text-foreground">
+        <h1 className="mt-2 text-3xl font-semibold tracking-tighter text-foreground">
           Your profile
         </h1>
 

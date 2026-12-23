@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from "next/link"
@@ -69,7 +68,7 @@ function ProductGrid({ items }: { items: Product[] }) {
               href={`/products/${product.slug}`}
               aria-label={`View ${product.name}`}
             >
-              <div className="aspect-[4/3] overflow-hidden bg-[#eef1eb]">
+              <div className="aspect-4/3 overflow-hidden bg-[#eef1eb]">
                 {product.thumbnailUrl ? (
                   <img
                     src={product.thumbnailUrl}
@@ -226,7 +225,7 @@ export function MarketplaceHomeSections() {
             {[1, 2, 3].map((x) => (
               <div
                 key={x}
-                className="h-[390px] animate-pulse rounded-2xl bg-[#e9ede5]"
+                className="h-97.5 animate-pulse rounded-2xl bg-[#e9ede5]"
               />
             ))}
           </div>
