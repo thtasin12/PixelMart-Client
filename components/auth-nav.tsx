@@ -27,7 +27,27 @@ export function AuthNav({ mobile = false }: { mobile?: boolean }) {
   </div>;
   const role = (user.role ?? "buyer") as "admin" | "seller" | "buyer";
   return <div className={mobile ? "grid gap-2" : wrapper}>
-    <Button variant="outline" asChild className={mobile ? "w-full" : undefined}><Link href={`/dashboard/${role}`}>Dashboard</Link></Button>
-    <Button variant="ghost" className={mobile ? "w-full justify-start" : undefined} onClick={async () => { await authClient.signOut(); router.replace("/"); router.refresh(); }}>Log out</Button>
-  </div>;
+    <Button
+      variant="outline"
+      asChild className={mobile ? "w-full" : undefined}
+    >
+      <Link
+        href={`/dashboard/${role}`}
+      >
+        Dashboard
+      </Link>
+    </Button>
+    <Button
+      variant="ghost"
+      className={mobile ? "w-full justify-start" : undefined}
+      onClick={async () => {
+        await authClient.signOut()
+        router.replace("/")
+        router.refresh()
+      }
+      }
+    >
+      Log out
+    </Button>
+  </div>
 }
