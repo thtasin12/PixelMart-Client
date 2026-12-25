@@ -29,7 +29,11 @@ type BootstrapResponse = {
   };
 };
 
-export function AdminPasswordBootstrap() {
+export function AdminPasswordBootstrap({
+  onEnabled,
+}: {
+  onEnabled?: () => void;
+} = {}) {
   const [status, setStatus] = useState<BootstrapStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -91,6 +95,7 @@ export function AdminPasswordBootstrap() {
       );
 
       setNotice(result.message);
+      onEnabled?.();
     } catch (cause) {
       const message =
         cause instanceof Error

@@ -3,9 +3,27 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import {
+  CreditCard,
+  LayoutDashboard,
+  MessageSquareQuote,
+  Package,
+  ShieldCheck,
+  ShoppingBag,
+  Store,
+  UserRound,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 
-const nav: Record<string, { label: string; href: string }[]> = {
+type NavItem = {
+  label: string;
+  href: string;
+  icon?: LucideIcon;
+};
+
+const nav: Record<string, NavItem[]> = {
   buyer: [
     { label: "Overview", href: "/dashboard/buyer" },
     { label: "My purchases", href: "/dashboard/buyer/purchases" },
@@ -24,13 +42,15 @@ const nav: Record<string, { label: string; href: string }[]> = {
   ],
 
   admin: [
-    { label: "Overview", href: "/dashboard/admin" },
-    { label: "Users", href: "/dashboard/admin/users" },
-    { label: "Seller applications", href: "/dashboard/admin/sellers" },
-    { label: "Products", href: "/dashboard/admin/products" },
-    { label: "Orders", href: "/dashboard/admin/orders" },
-    { label: "Payments", href: "/dashboard/admin/payments" },
-    { label: "Reviews", href: "/dashboard/admin/reviews" }
+    { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
+    { label: "Users", href: "/dashboard/admin/users", icon: Users },
+    { label: "Seller applications", href: "/dashboard/admin/sellers", icon: Store },
+    { label: "Products", href: "/dashboard/admin/products", icon: Package },
+    { label: "Orders", href: "/dashboard/admin/orders", icon: ShoppingBag },
+    { label: "Payments", href: "/dashboard/admin/payments", icon: CreditCard },
+    { label: "Reviews", href: "/dashboard/admin/reviews", icon: MessageSquareQuote },
+    { label: "My Profile", href: "/dashboard/admin/profile", icon: UserRound },
+    { label: "Account Security", href: "/dashboard/admin/security", icon: ShieldCheck }
   ]
 }
 
@@ -51,21 +71,28 @@ export default function DashboardLayout({
             {role} workspace
           </p>
 
-          <div className="grid gap-1">
-            {(nav[role] ?? nav.buyer).map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`rounded-xl px-3 py-2.5 text-sm font-medium ${
-                  path === item.href
-                    ? "bg-[#eef4e6] text-[#4f6840]"
-                    : "text-[#69746a] hover:bg-[#f5f7f2]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
+          <nav className="grid gap-1" aria-label={`${role} dashboard navigation`}>
+            {(nav[role] ?? nav.buyer).map((item) => {
+              const Icon = item.icon;
+              const isActive = path === item.href;
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-[#eef4e6] text-[#4f6840]"
+                      : "text-[#69746a] hover:bg-[#f5f7f2]"
+                  }`}
+                >
+                  {Icon && <Icon className="h-4 w-4 shrink-0" />}
+                  <span className="truncate">{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
         </aside>
 
         <main className="min-w-0">{children}</main>
