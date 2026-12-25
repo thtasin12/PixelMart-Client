@@ -1,5 +1,6 @@
 import { ProtectedPage } from "@/components/protected-page";
 import { DashboardOverview } from "@/components/dashboard-data";
+import { AdminPasswordBootstrap } from "@/components/admin-password-bootstrap";
 
 export default function Page() {
     return <ProtectedPage
@@ -8,5 +9,6 @@ export default function Page() {
         <DashboardOverview
             role="admin"
         />
+        <AdminPasswordBootstrap />
     </ProtectedPage>
 }
