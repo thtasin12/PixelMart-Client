@@ -144,7 +144,7 @@ export function ProductCatalog() {
             setCategory(e.target.value);
             setPage(1);
           }}
-          className="h-11 rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
+          className="h-11 cursor-pointer rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
         >
           <option value="">All categories</option>
 
@@ -169,7 +169,7 @@ export function ProductCatalog() {
             setFileType(e.target.value);
             setPage(1);
           }}
-          className="h-11 rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
+          className="h-11 cursor-pointer rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
         >
           <option value="">All file types</option>
 
@@ -186,7 +186,7 @@ export function ProductCatalog() {
             setSort(e.target.value);
             setPage(1);
           }}
-          className="h-11 rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
+          className="h-11 cursor-pointer rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
         >
           <option value="newest">Recently added</option>
           <option value="price_asc">Price: low to high</option>
@@ -223,7 +223,7 @@ export function ProductCatalog() {
               setMinRating(e.target.value);
               setPage(1);
             }}
-            className="h-11 rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
+            className="h-11 cursor-pointer rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
           >
             <option value="">Any rating</option>
 

@@ -33,7 +33,7 @@ export default function GlobalError({
         <div className="mt-7 flex justify-center gap-3">
           <button
             onClick={() => reset()}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#171a19] px-4 py-3 text-sm font-semibold text-white"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#171a19] px-4 py-3 text-sm font-semibold text-white"
           >
             <RefreshCcw className="h-4 w-4" />
             Try again

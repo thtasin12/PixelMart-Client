@@ -132,7 +132,7 @@ export function LoginForm() {
               <button
                 type="button"
                 onClick={() => setShow((value) => !value)}
-                className="absolute right-3 top-3 text-[#879187]"
+                className="absolute right-3 top-3 cursor-pointer text-[#879187]"
                 aria-label={show ? "Hide password" : "Show password"}
               >
                 {show ? (

@@ -64,6 +64,77 @@ const config: Record<
   },
 }
 
+const paymentColumnMeta: Record<
+  string,
+  { label: string; headerClass?: string; cellClass?: string }
+> = {
+  stripeSessionId: {
+    label: "Stripe Session ID",
+    headerClass: "min-w-[220px]",
+    cellClass: "min-w-[220px] break-all font-mono text-xs",
+  },
+  stripePaymentIntentId: {
+    label: "Payment Intent ID",
+    headerClass: "min-w-[210px]",
+    cellClass: "min-w-[210px] break-all font-mono text-xs",
+  },
+  orderId: {
+    label: "Order ID",
+    headerClass: "min-w-[160px]",
+    cellClass: "min-w-[160px] whitespace-nowrap font-mono text-xs",
+  },
+  "buyer.email": {
+    label: "Buyer Email",
+    headerClass: "min-w-[200px]",
+    cellClass: "min-w-[200px] whitespace-nowrap",
+  },
+  paymentProvider: {
+    label: "Provider",
+    headerClass: "min-w-[110px]",
+    cellClass: "min-w-[110px] whitespace-nowrap capitalize",
+  },
+  subtotal: {
+    label: "Subtotal",
+    headerClass: "min-w-[115px]",
+    cellClass: "min-w-[115px] whitespace-nowrap font-medium",
+  },
+  currency: {
+    label: "Currency",
+    headerClass: "min-w-[95px]",
+    cellClass: "min-w-[95px] whitespace-nowrap",
+  },
+  status: {
+    label: "Status",
+    headerClass: "min-w-[110px]",
+    cellClass: "min-w-[110px] whitespace-nowrap",
+  },
+  paymentReviewStatus: {
+    label: "Review Status",
+    headerClass: "min-w-[135px]",
+    cellClass: "min-w-[135px] whitespace-nowrap",
+  },
+  "validationDetails.status": {
+    label: "Validation Status",
+    headerClass: "min-w-[145px]",
+    cellClass: "min-w-[145px] whitespace-nowrap",
+  },
+  "validationDetails.validatedOn": {
+    label: "Validated On",
+    headerClass: "min-w-[180px]",
+    cellClass: "min-w-[180px] whitespace-nowrap",
+  },
+  "validationDetails.riskLevel": {
+    label: "Risk Level",
+    headerClass: "min-w-[115px]",
+    cellClass: "min-w-[115px] whitespace-nowrap",
+  },
+  paidAt: {
+    label: "Paid At",
+    headerClass: "min-w-[180px]",
+    cellClass: "min-w-[180px] whitespace-nowrap",
+  },
+}
+
 function text(value: unknown): string {
   if (value === null || value === undefined || value === "") {
     return "—"
@@ -348,6 +419,9 @@ export function AdminManagement({
     ]
   }, [view])
 
+  const isPayments = view === "payments"
+  const hasActions = ["users", "sellers", "products", "reviews"].includes(view)
+
   const getCell = (row: Row, key: string) => {
     const value = key
       .split(".")
@@ -368,7 +442,10 @@ export function AdminManagement({
 
     if (key.toLowerCase().includes("status") || key === "role") {
       return (
-        <Badge variant={statusVariant(value)}>
+        <Badge
+          variant={statusVariant(value)}
+          className="whitespace-nowrap"
+        >
           {text(value)}
         </Badge>
       )
@@ -390,6 +467,10 @@ export function AdminManagement({
       return value ? new Date(String(value)).toLocaleString() : "—"
     }
 
+    if (isPayments) {
+      return text(value)
+    }
+
     return (
       <span className="line-clamp-2 max-w-55">
         {text(value)}
@@ -398,7 +479,7 @@ export function AdminManagement({
   }
 
   return (
-    <div className="grid gap-5">
+    <div className="grid min-w-0 grid-cols-1 gap-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-[.18em] text-[#84917f]">
@@ -424,10 +505,11 @@ export function AdminManagement({
       </div>
 
       {["orders", "payments"].includes(view) && (
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex min-w-0 flex-col gap-3 sm:flex-row">
           <Input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
+            className="min-w-0 flex-1"
             placeholder={
               view === "orders"
                 ? "Search order ID or buyer email…"
@@ -438,7 +520,7 @@ export function AdminManagement({
           <select
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value)}
-            className="h-11 rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm sm:w-52"
+            className="h-11 shrink-0 cursor-pointer rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm sm:w-52"
           >
             <option value="">All statuses</option>
             <option value="pending">Pending</option>
@@ -471,25 +553,33 @@ export function AdminManagement({
         </p>
       )}
 
-      <Card>
-        <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-212.5 border-collapse text-left text-sm">
+      <Card className="min-w-0 overflow-hidden">
+        <CardContent className="min-w-0 p-0">
+          <div className="w-full overflow-x-auto">
+            <table
+              className={`w-full border-collapse text-left text-sm ${
+                isPayments ? "min-w-[1980px]" : "min-w-212.5"
+              }`}
+            >
               <thead>
                 <tr className="border-b border-[#e8ece5] bg-[#f8faf6]">
                   {columns.map((column) => (
                     <th
                       key={column}
-                      className="whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[#84917f]"
+                      className={`whitespace-nowrap px-4 py-3.5 text-left text-xs font-semibold uppercase tracking-wide text-[#84917f] ${
+                        isPayments
+                          ? paymentColumnMeta[column]?.headerClass ?? ""
+                          : ""
+                      }`}
                     >
-                      {column.replace("metadata.", "")}
+                      {isPayments
+                        ? paymentColumnMeta[column]?.label ?? column
+                        : column.replace("metadata.", "")}
                     </th>
                   ))}
 
-                  {["users", "sellers", "products", "reviews"].includes(
-                    view,
-                  ) && (
-                    <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[#84917f]">
+                  {hasActions && (
+                    <th className="whitespace-nowrap px-4 py-3.5 text-left text-xs font-semibold uppercase tracking-wide text-[#84917f]">
                       Actions
                     </th>
                   )}
@@ -510,18 +600,18 @@ export function AdminManagement({
                       {columns.map((column) => (
                         <td
                           key={column}
-                          className="max-w-65 px-4 py-4 text-[#5e695f]"
+                          className={`px-4 py-4 text-[#5e695f] ${
+                            isPayments
+                              ? paymentColumnMeta[column]?.cellClass ??
+                                "whitespace-nowrap"
+                              : "max-w-65"
+                          }`}
                         >
                           {getCell(row, column)}
                         </td>
                       ))}
 
-                      {[
-                        "users",
-                        "sellers",
-                        "products",
-                        "reviews",
-                      ].includes(view) && (
+                      {hasActions && (
                         <td className="px-4 py-3">
                           <div className="flex min-w-45 flex-wrap gap-2">
                             {view === "users" && (
@@ -536,7 +626,7 @@ export function AdminManagement({
                                       `role:${event.target.value}`,
                                     )
                                   }
-                                  className="h-9 rounded-lg border border-[#dfe5dc] bg-white px-2 text-xs"
+                                  className="h-9 cursor-pointer rounded-lg border border-[#dfe5dc] bg-white px-2 text-xs disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                   <option value="buyer">Buyer</option>
                                   <option value="seller">Seller</option>
@@ -668,7 +758,7 @@ export function AdminManagement({
                 {!busy && rows.length === 0 && (
                   <tr>
                     <td
-                      colSpan={columns.length + 1}
+                      colSpan={columns.length + (hasActions ? 1 : 0)}
                       className="px-5 py-12 text-center text-sm text-[#879187]"
                     >
                       No records found.
@@ -679,7 +769,7 @@ export function AdminManagement({
                 {busy && (
                   <tr>
                     <td
-                      colSpan={columns.length + 1}
+                      colSpan={columns.length + (hasActions ? 1 : 0)}
                       className="px-5 py-12 text-center text-sm text-[#879187]"
                     >
                       Loading records…

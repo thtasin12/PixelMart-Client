@@ -450,7 +450,7 @@ export function AIProductFinder() {
                         key={suggestion}
                         type="button"
                         onClick={() => useSuggestion(suggestion)}
-                        className="rounded-full border border-border bg-background px-3 py-2 text-xs text-muted-foreground transition hover:border-primary hover:text-foreground"
+                        className="cursor-pointer rounded-full border border-border bg-background px-3 py-2 text-xs text-muted-foreground transition hover:border-primary hover:text-foreground"
                       >
                         {suggestion}
                       </button>

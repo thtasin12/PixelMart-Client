@@ -136,7 +136,7 @@ export function BuyerReviewManager() {
                 <select
                   value={rating}
                   onChange={(e) => setRating(Number(e.target.value))}
-                  className="h-10 w-36 rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
+                  className="h-10 w-36 cursor-pointer rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
                 >
                   {[5, 4, 3, 2, 1].map((x) => (
                     <option key={x} value={x}>
@@ -258,7 +258,7 @@ export function SellerReviewManager() {
         <select
           value={product}
           onChange={(e) => setProduct(e.target.value)}
-          className="h-11 rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
+          className="h-11 cursor-pointer rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
         >
           <option value="">All products</option>
 
@@ -270,7 +270,7 @@ export function SellerReviewManager() {
         <select
           value={rating}
           onChange={(e) => setRating(e.target.value)}
-          className="h-11 rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
+          className="h-11 cursor-pointer rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
         >
           <option value="">All ratings</option>
 

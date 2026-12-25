@@ -28,7 +28,7 @@ export default function HomePage() {
             <form action="/explore" className="mt-9 flex max-w-[560px] items-center rounded-2xl border border-[#dfe5dc] bg-white p-2 shadow-[0_14px_42px_rgba(25,34,24,.08)] focus-within:border-[#a8ce69]">
               <Search className="ml-3 h-5 w-5 shrink-0 text-[#869087]" />
               <input name="q" aria-label="Search digital products" placeholder="Search UI kits, templates, code..." className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-[#171a19] outline-none placeholder:text-[#9aa29b]" />
-              <button type="submit" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#171a19] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#303832]">Search <ArrowUpRight className="h-4 w-4" /></button>
+              <button type="submit" className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-[#171a19] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#303832]">Search <ArrowUpRight className="h-4 w-4" /></button>
             </form>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#7a847b]">
               <span className="font-semibold uppercase tracking-[.12em]">Explore by</span>

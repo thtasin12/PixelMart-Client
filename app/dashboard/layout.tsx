@@ -45,7 +45,7 @@ export default function DashboardLayout({
 
   return (
     <div className="min-h-[75vh] bg-[#f7f8f5]">
-      <div className="pm-shell grid gap-6 py-8 lg:grid-cols-[230px_1fr]">
+      <div className="pm-shell grid grid-cols-1 gap-6 py-8 lg:grid-cols-[230px_1fr]">
         <aside className="h-fit rounded-2xl border border-[#e4e9e1] bg-white p-4">
           <p className="px-3 py-2 text-xs font-bold uppercase tracking-[.16em] text-[#8a948b]">
             {role} workspace

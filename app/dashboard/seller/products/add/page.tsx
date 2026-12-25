@@ -206,7 +206,7 @@ export default function AddProduct() {
                 id="category"
                 value={form.category}
                 onChange={(e) => change("category", e.target.value)}
-                className="h-11 rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
+                className="h-11 cursor-pointer rounded-xl border border-[#dfe5dc] bg-white px-3 text-sm"
               >
                 {(
                   categories.length
@@ -233,6 +233,7 @@ export default function AddProduct() {
               <Input
                 id="digitalFile"
                 type="file"
+                className="cursor-pointer file:cursor-pointer"
                 onChange={(e) => setFile(e.target.files?.[0] ?? null)}
                 required={!form.storageKey}
                 accept=".zip,.pdf,.png,.jpg,.jpeg,.webp,.svg"
