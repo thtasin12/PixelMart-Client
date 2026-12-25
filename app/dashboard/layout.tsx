@@ -28,7 +28,7 @@ const nav: Record<string, NavItem[]> = {
     { label: "Overview", href: "/dashboard/buyer" },
     { label: "My purchases", href: "/dashboard/buyer/purchases" },
     { label: "My reviews", href: "/dashboard/buyer/reviews" },
-    { label: "Profile", href: "/dashboard/buyer/profile" }
+    { label: "My Profile", href: "/dashboard/buyer/profile", icon: UserRound }
   ],
 
   seller: [
@@ -38,7 +38,7 @@ const nav: Record<string, NavItem[]> = {
     { label: "Sales", href: "/dashboard/seller/sales" },
     { label: "Earnings", href: "/dashboard/seller/earnings" },
     { label: "Reviews", href: "/dashboard/seller/reviews" },
-    { label: "Profile", href: "/dashboard/seller/profile" }
+    { label: "My Profile", href: "/dashboard/seller/profile", icon: UserRound }
   ],
 
   admin: [

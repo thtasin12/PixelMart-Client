@@ -1,10 +1,10 @@
 import { ProtectedPage } from "@/components/protected-page";
-import { ProfileEditor } from "@/components/profile-editor";
+import { SellerProfile } from "@/components/seller-profile";
 
 export default function Page() {
-    return <ProtectedPage
-        roles={["seller"]}
-    >
-        <ProfileEditor />
+  return (
+    <ProtectedPage roles={["seller"]}>
+      <SellerProfile />
     </ProtectedPage>
+  );
 }
