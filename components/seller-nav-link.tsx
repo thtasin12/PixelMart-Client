@@ -118,11 +118,7 @@ export function SellerNavLink({
   }
 
   if (user?.role === "seller") {
-    return (
-      <Link href="/dashboard/seller" className={className}>
-        Seller Dashboard{suffix}
-      </Link>
-    );
+    return null;
   }
 
   const applicationStatus =
