@@ -8,11 +8,15 @@ import {
   LayoutDashboard,
   MessageSquareQuote,
   Package,
+  PackagePlus,
   ShieldCheck,
   ShoppingBag,
+  ShoppingCart,
+  Star,
   Store,
   UserRound,
   Users,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
@@ -20,24 +24,24 @@ import { useAuth } from "@/hooks/use-auth";
 type NavItem = {
   label: string;
   href: string;
-  icon?: LucideIcon;
+  icon: LucideIcon;
 };
 
 const nav: Record<string, NavItem[]> = {
   buyer: [
-    { label: "Overview", href: "/dashboard/buyer" },
-    { label: "My purchases", href: "/dashboard/buyer/purchases" },
-    { label: "My reviews", href: "/dashboard/buyer/reviews" },
+    { label: "Overview", href: "/dashboard/buyer", icon: LayoutDashboard },
+    { label: "My purchases", href: "/dashboard/buyer/purchases", icon: ShoppingBag },
+    { label: "My reviews", href: "/dashboard/buyer/reviews", icon: Star },
     { label: "My Profile", href: "/dashboard/buyer/profile", icon: UserRound }
   ],
 
   seller: [
-    { label: "Overview", href: "/dashboard/seller" },
-    { label: "Add product", href: "/dashboard/seller/products/add" },
-    { label: "My products", href: "/dashboard/seller/products" },
-    { label: "Sales", href: "/dashboard/seller/sales" },
-    { label: "Earnings", href: "/dashboard/seller/earnings" },
-    { label: "Reviews", href: "/dashboard/seller/reviews" },
+    { label: "Overview", href: "/dashboard/seller", icon: LayoutDashboard },
+    { label: "Add product", href: "/dashboard/seller/products/add", icon: PackagePlus },
+    { label: "My products", href: "/dashboard/seller/products", icon: Package },
+    { label: "Sales", href: "/dashboard/seller/sales", icon: ShoppingCart },
+    { label: "Earnings", href: "/dashboard/seller/earnings", icon: Wallet },
+    { label: "Reviews", href: "/dashboard/seller/reviews", icon: Star },
     { label: "My Profile", href: "/dashboard/seller/profile", icon: UserRound }
   ],
 
@@ -87,7 +91,7 @@ export default function DashboardLayout({
                       : "text-[#69746a] hover:bg-[#f5f7f2]"
                   }`}
                 >
-                  {Icon && <Icon className="h-4 w-4 shrink-0" />}
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="truncate">{item.label}</span>
                 </Link>
               );
