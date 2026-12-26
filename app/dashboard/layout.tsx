@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import {
   CreditCard,
   LayoutDashboard,
-  MessageSquareQuote,
   Package,
   PackagePlus,
   ShieldCheck,
@@ -52,7 +51,7 @@ const nav: Record<string, NavItem[]> = {
     { label: "Products", href: "/dashboard/admin/products", icon: Package },
     { label: "Orders", href: "/dashboard/admin/orders", icon: ShoppingBag },
     { label: "Payments", href: "/dashboard/admin/payments", icon: CreditCard },
-    { label: "Reviews", href: "/dashboard/admin/reviews", icon: MessageSquareQuote },
+    { label: "Reviews", href: "/dashboard/admin/reviews", icon: Star },
     { label: "My Profile", href: "/dashboard/admin/profile", icon: UserRound },
     { label: "Account Security", href: "/dashboard/admin/security", icon: ShieldCheck }
   ]
