@@ -384,14 +384,14 @@ export default function AddProduct() {
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
-                className={`rounded-2xl border p-4 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#a8ce69] peer-focus-visible:ring-offset-2 sm:p-5 ${
+                className={`rounded-2xl border p-4 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#a8ce69] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background dark:peer-focus-visible:ring-[#b9c8aa] dark:peer-focus-visible:ring-offset-card sm:p-5 ${
                   fileError
-                    ? "border-red-300 bg-red-50/60"
+                    ? "border-red-300 bg-red-50/60 dark:border-red-500/50 dark:bg-red-950/35"
                     : file || isUploaded
-                      ? "border-[#a8ce69] bg-[#f4f8ee]"
+                      ? "border-[#a8ce69] bg-[#f4f8ee] dark:border-[#7c8f70] dark:bg-[#273129]"
                       : isDragging
-                        ? "border-[#a8ce69] bg-[#eef4e6]"
-                        : "border-dashed border-[#cfd8ca] bg-[#f7f8f5] hover:border-[#a8ce69]"
+                        ? "border-[#a8ce69] bg-secondary dark:border-[#b9c8aa]"
+                        : "border-dashed border-[#cfd8ca] bg-background hover:border-[#a8ce69] dark:border-[#525d50] dark:hover:border-[#b9c8aa]"
                 }`}
               >
                 {!file && !isUploaded ? (
@@ -402,17 +402,17 @@ export default function AddProduct() {
                     }`}
                   >
                     <div className="flex flex-col items-center gap-3 sm:flex-row">
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#eef4e6] text-[#52684a]">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-secondary text-[#52684a] dark:text-[#c8d4bb]">
                         <UploadCloud className="h-5 w-5" aria-hidden="true" />
                       </span>
 
                       <div className="grid gap-1">
-                        <p className="text-sm font-semibold text-[#171a19]">
+                        <p className="text-sm font-semibold text-foreground">
                           Choose a file or drag and drop it here
                         </p>
                         <p
                           id="digitalFile-help"
-                          className="text-xs text-[#68716a]"
+                          className="text-xs text-[#68716a] dark:text-[#b0b4bb]"
                         >
                           Accepted: {ALLOWED_PRODUCT_TYPES_LABEL} · Max{" "}
                           {MAX_PRODUCT_FILE_SIZE_MB} MB · Stored privately
@@ -420,7 +420,7 @@ export default function AddProduct() {
                       </div>
                     </div>
 
-                    <span className="inline-flex shrink-0 items-center rounded-xl border border-[#dfe5dc] bg-white px-4 py-2 text-xs font-semibold text-[#171a19]">
+                    <span className="inline-flex shrink-0 items-center rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted dark:border-[#444b54] dark:bg-[#24282f] dark:hover:bg-[#323842]">
                       Browse file
                     </span>
                   </label>
@@ -433,12 +433,12 @@ export default function AddProduct() {
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="truncate text-sm font-semibold text-[#171a19]">
+                          <p className="truncate text-sm font-semibold text-foreground">
                             {file ? file.name : "Uploaded private file"}
                           </p>
 
                           {uploading ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#eef4e6] px-2.5 py-0.5 text-[11px] font-semibold text-[#4f6840]">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-secondary-foreground">
                               <LoaderCircle
                                 className="h-3 w-3 animate-spin"
                                 aria-hidden="true"
@@ -446,7 +446,7 @@ export default function AddProduct() {
                               Uploading…
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#c7f36b] px-2.5 py-0.5 text-[11px] font-semibold text-[#171a19]">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-semibold text-accent-foreground">
                               <CheckCircle2
                                 className="h-3 w-3"
                                 aria-hidden="true"
@@ -460,7 +460,7 @@ export default function AddProduct() {
 
                         <p
                           id="digitalFile-help"
-                          className="mt-1 text-xs text-[#59635b]"
+                          className="mt-1 text-xs text-[#59635b] dark:text-[#b0b4bb]"
                         >
                           {selectedExtension
                             ? selectedExtension.toUpperCase()
@@ -486,7 +486,7 @@ export default function AddProduct() {
                         size="sm"
                         disabled={isLocked}
                         onClick={openFilePicker}
-                        className="focus-visible:ring-2 focus-visible:ring-[#a8ce69] focus-visible:ring-offset-2"
+                        className="border-border bg-card text-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-[#a8ce69] focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-[#4c5560] dark:bg-[#24282f] dark:hover:bg-[#323842] dark:focus-visible:ring-[#b9c8aa] dark:focus-visible:ring-offset-[#273129]"
                       >
                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                         Change file
@@ -498,7 +498,7 @@ export default function AddProduct() {
                         size="sm"
                         disabled={isLocked}
                         onClick={removeFile}
-                        className="text-red-700 hover:bg-red-50 hover:text-red-800 focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2"
+                        className="border border-transparent text-red-700 hover:bg-red-50 hover:text-red-800 focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-red-500/30 dark:text-red-300 dark:hover:bg-red-950/50 dark:hover:text-red-200 dark:focus-visible:ring-red-400 dark:focus-visible:ring-offset-[#273129]"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         Remove
@@ -512,7 +512,7 @@ export default function AddProduct() {
                 <p
                   id="digitalFile-error"
                   role="alert"
-                  className="flex items-center gap-2 rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700"
+                  className="flex items-center gap-2 rounded-xl border border-transparent bg-red-50 p-3 text-xs font-medium text-red-700 dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-200"
                 >
                   <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{fileError}</span>
