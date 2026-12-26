@@ -3,13 +3,8 @@ import Link from "next/link"
 import { Command, Menu } from "lucide-react"
 import { AuthNav } from "@/components/auth-nav"
 import { CartNavLink } from "@/components/cart-nav-link"
+import { SellerNavLink } from "@/components/seller-nav-link"
 import { ThemeToggle } from "@/components/theme-toggle"
-
-const navItems = [
-  { href: "/explore", label: "Explore products" },
-  { href: "/become-a-seller", label: "Become a seller" },
-  { href: "/about", label: "About" },
-]
 
 export function SiteHeader() {
   return (
@@ -35,15 +30,19 @@ export function SiteHeader() {
           className="hidden items-center gap-8 md:flex"
           aria-label="Main navigation"
         >
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-[13px] font-medium text-muted-foreground transition hover:text-foreground"
-            >
-              {item.label}
-            </Link>
-          ))}
+          <Link
+            href="/explore"
+            className="text-[13px] font-medium text-muted-foreground transition hover:text-foreground"
+          >
+            Explore products
+          </Link>
+          <SellerNavLink className="text-[13px] font-medium text-muted-foreground transition hover:text-foreground" />
+          <Link
+            href="/about"
+            className="text-[13px] font-medium text-muted-foreground transition hover:text-foreground"
+          >
+            About
+          </Link>
         </nav>
 
         <div className="hidden items-center gap-3 sm:flex">
@@ -61,15 +60,19 @@ export function SiteHeader() {
           </summary>
 
           <div className="absolute right-0 top-12 z-50 grid w-60 gap-1 rounded-2xl border border-border bg-card p-3 shadow-xl">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"
-              >
-                {item.label}
-              </Link>
-            ))}
+            <Link
+              href="/explore"
+              className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"
+            >
+              Explore products
+            </Link>
+            <SellerNavLink className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted" />
+            <Link
+              href="/about"
+              className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"
+            >
+              About
+            </Link>
 
             <div className="my-2 border-t border-border" />
 

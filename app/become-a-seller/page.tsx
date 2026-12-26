@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { ProtectedPage } from "@/components/protected-page";
+import { notifySellerApplicationUpdated } from "@/components/seller-nav-link";
+import { useAuth } from "@/hooks/use-auth";
 import { apiFetch } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,6 +23,9 @@ type Application = {
 }
 
 function FormContent() {
+  const { user } = useAuth()
+  const isApprovedSeller = user?.role === "seller"
+
   const [storeName, setStoreName] = useState("")
   const [storeDescription, setStoreDescription] = useState("")
   const [portfolioUrl, setPortfolioUrl] = useState("")
@@ -32,22 +38,46 @@ function FormContent() {
   const [notice, setNotice] = useState("")
 
   useEffect(() => {
+    let active = true
+
     apiFetch<{
       data: Application | null
     }>("/sellers/applications/me")
-      .then((r) => setApplication(r.data))
-      .catch((e) =>
-        setError(
-          e instanceof Error
-            ? e.message
-            : "Could not load application status."
-        )
-      )
-      .finally(() => setLoading(false))
+      .then((r) => {
+        if (active) {
+          setApplication(r.data)
+        }
+      })
+      .catch((e) => {
+        if (active) {
+          setError(
+            e instanceof Error
+              ? e.message
+              : "Could not load application status."
+          )
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false)
+        }
+      })
+
+    return () => {
+      active = false
+    }
   }, [])
 
   async function submit(e: FormEvent) {
     e.preventDefault()
+
+    if (
+      isApprovedSeller ||
+      application?.status === "pending" ||
+      application?.status === "approved"
+    ) {
+      return
+    }
 
     setError("")
     setNotice("")
@@ -68,6 +98,7 @@ function FormContent() {
       );
 
       setApplication(result.data);
+      notifySellerApplicationUpdated(result.data.status, user?.id);
       setNotice(
         "Your application has been submitted. The Admin team will review it."
       );
@@ -80,6 +111,54 @@ function FormContent() {
     } finally {
       setBusy(false);
     }
+  }
+
+  if (isApprovedSeller) {
+    return (
+      <section className="pm-shell grid min-h-[65vh] place-items-center py-14">
+        <Card className="w-full max-w-2xl">
+          <CardHeader>
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#84917f]">
+              Creator account active
+            </p>
+
+            <CardTitle className="text-3xl">
+              You are already an approved Seller
+            </CardTitle>
+
+            <p className="text-sm leading-6 text-[#788278]">
+              Your Seller account has been approved and is ready to use. Manage
+              your products, sales, earnings, and reviews from your Seller
+              Dashboard.
+            </p>
+          </CardHeader>
+
+          <CardContent className="grid gap-5">
+            {application && (
+              <div className="rounded-2xl border border-[#e5eae1] bg-[#f8faf6] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="font-semibold">{application.storeName}</p>
+                    <p className="mt-1 text-xs text-[#879187]">
+                      Submitted{" "}
+                      {new Date(application.createdAt).toLocaleDateString()}
+                    </p>
+                  </div>
+
+                  <Badge variant="default">approved</Badge>
+                </div>
+              </div>
+            )}
+
+            <div>
+              <Button asChild>
+                <Link href="/dashboard/seller">Go to Seller Dashboard</Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+    )
   }
 
   const canApply = !application || application.status === "rejected";
@@ -101,7 +180,9 @@ function FormContent() {
           <CardTitle
             className="text-3xl"
           >
-            Become a PixelMart seller
+            {application?.status === "pending"
+              ? "Application Under Review"
+              : "Become a PixelMart seller"}
           </CardTitle>
 
           <p
@@ -172,20 +253,27 @@ function FormContent() {
                   <p
                     className="mt-3 text-sm text-[#788278]"
                   >
-                    Your application is under review. You cannot access Seller
-                    tools until approved.
+                    Application Under Review. You cannot submit another
+                    application or access Seller tools until the Admin team
+                    completes its review.
                   </p>
                 )
               }
 
               {
                 application.status === "approved" && (
-                  <p
-                    className="mt-3 text-sm text-[#52684a]"
-                  >
-                    Your Seller role has been activated. Open your dashboard
-                    from the navigation.
-                  </p>
+                  <div className="mt-3 grid gap-3">
+                    <p className="text-sm text-[#52684a]">
+                      Your Seller application has been approved. Please log out
+                      and log in again if your Seller Dashboard is not active
+                      yet.
+                    </p>
+                    <div>
+                      <Button asChild size="sm" variant="outline">
+                        <Link href="/login">Log in to refresh access</Link>
+                      </Button>
+                    </div>
+                  </div>
                 )
               }
             </div>
@@ -308,7 +396,7 @@ function FormContent() {
 export default function BecomeSeller() {
   return (
     <ProtectedPage
-      roles={["buyer"]}
+      roles={["buyer", "seller"]}
     >
       <FormContent />
     </ProtectedPage>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Command, Mail } from "lucide-react";
 import { FaGithub, FaInstagram, FaXTwitter } from "react-icons/fa6";
+import { SellerNavLink } from "@/components/seller-nav-link";
 
 export function SiteFooter() {
   return (
@@ -70,7 +71,7 @@ export function SiteFooter() {
 
           <div className="mt-4 grid gap-3 text-sm text-[#788278]">
             <Link href="/explore">Explore products</Link>
-            <Link href="/become-a-seller">Become a seller</Link>
+            <SellerNavLink />
             <Link href="/about">About PixelMart</Link>
           </div>
         </div>
@@ -96,12 +97,10 @@ export function SiteFooter() {
             Have something useful to share? Bring your work to PixelMart.
           </p>
 
-          <Link
-            href="/become-a-seller"
+          <SellerNavLink
             className="mt-3 inline-flex text-sm font-semibold text-[#52684a]"
-          >
-            Start selling ↗
-          </Link>
+            suffix=" ↗"
+          />
         </div>
       </div>
 
