@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { CreatorAvatar } from "@/components/creator-avatar";
 
 type Product = {
   _id: string;
@@ -53,21 +54,12 @@ export default async function CreatorPage({
       <div
         className="flex flex-col gap-5 rounded-3xl border border-[#e4e9e1] bg-white p-7 sm:flex-row sm:items-center"
       >
-        <div
-          className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-full bg-[#edf4e5] text-2xl font-bold text-[#60764e]"
-        >
-          {
-            creator.image ? (
-              <img
-                src={creator.image}
-                alt={creator.name}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              creator.name.slice(0, 1).toUpperCase()
-            )
-          }
-        </div>
+        <CreatorAvatar
+          src={creator.image}
+          name={creator.name}
+          storeName={creator.storeName}
+          size="lg"
+        />
 
         <div
           className="min-w-0 flex-1"

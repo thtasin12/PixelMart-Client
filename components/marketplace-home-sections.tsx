@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, Star } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
+import { CreatorAvatar } from "@/components/creator-avatar"
 
 type Product = {
   _id: string
@@ -287,17 +288,12 @@ export function MarketplaceHomeSections() {
                 key={creator.id}
                 className="flex items-center gap-4 rounded-2xl border border-[#e5e9e2] bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-md"
               >
-                <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#edf4e5] text-sm font-bold text-[#60764e]">
-                  {creator.image ? (
-                    <img
-                      src={creator.image}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    creator.name.slice(0, 1).toUpperCase()
-                  )}
-                </div>
+                <CreatorAvatar
+                  src={creator.image}
+                  name={creator.name}
+                  storeName={creator.storeName}
+                  size="md"
+                />
 
                 <div className="min-w-0">
                   <p className="truncate font-semibold">
