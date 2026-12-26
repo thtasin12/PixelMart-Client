@@ -5,6 +5,10 @@ import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Eye, EyeOff, LoaderCircle } from "lucide-react"
 import { authClient } from "@/lib/auth-client"
+import {
+  resolvePostLoginDestination,
+  safeNextPath,
+} from "@/lib/auth-redirect"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -23,27 +27,7 @@ function messageOf(error: unknown) {
     : "Something went wrong. Please try again."
 }
 
-function safeNextPath(next: string | null) {
-  return next && next.startsWith("/") && !next.startsWith("//")
-    ? next
-    : null
-}
-
-function destinationFor(role: string | undefined, next: string | null) {
-  const safeNext = safeNextPath(next)
-
-  if (safeNext) {
-    return safeNext
-  }
-
-  const safeRole =
-    role === "admin" || role === "seller" ? role : "buyer"
-
-  return `/dashboard/${safeRole}`
-}
-
 export function LoginForm() {
-  const router = useRouter()
   const params = useSearchParams()
 
   const [email, setEmail] = useState("")
@@ -56,6 +40,7 @@ export function LoginForm() {
     event.preventDefault()
     setError("")
     setBusy(true)
+    let navigating = false
 
     try {
       const result = await authClient.signIn.email({
@@ -67,18 +52,42 @@ export function LoginForm() {
         throw new Error(result.error.message ?? "Login failed")
       }
 
-      const role = (
-        result.data?.user as { role?: string } | undefined
-      )?.role
+      const sessionResult = await authClient.getSession({
+        query: { disableCookieCache: true },
+        fetchOptions: { cache: "no-store" },
+      })
+
+      if (sessionResult.error) {
+        throw new Error(
+          sessionResult.error.message ??
+            "Could not verify your login session. Please try again.",
+        )
+      }
+
+      const freshUser = sessionResult.data?.user as
+        | { role?: string }
+        | undefined
+
+      if (!freshUser) {
+        throw new Error(
+          "Your session could not be established. Please try again.",
+        )
+      }
+
+      const destination = resolvePostLoginDestination(
+        freshUser.role,
+        params.get("next"),
+      )
 
       toast.success("Welcome back to PixelMart.")
-
-      router.replace(destinationFor(role, params.get("next")))
-      router.refresh()
+      navigating = true
+      window.location.replace(destination)
     } catch (e) {
       setError(messageOf(e))
     } finally {
-      setBusy(false)
+      if (!navigating) {
+        setBusy(false)
+      }
     }
   }
 

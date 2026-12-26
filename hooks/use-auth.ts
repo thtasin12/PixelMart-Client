@@ -6,6 +6,8 @@ export function useAuth() {
   return {
     user: session.data?.user as PixelMartClientUser | undefined,
     isPending: session.isPending,
+    isRefetching: session.isRefetching,
+    error: session.error,
     refetch: session.refetch,
   };
 }
